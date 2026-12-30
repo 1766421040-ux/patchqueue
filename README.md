@@ -2,6 +2,8 @@
 
 **简体中文** · [English](README.en.md) · [下载离线回放](https://raw.githubusercontent.com/1766421040-ux/patchqueue/main/reports/replay.html) · [查看各策略结果](reports/summary.csv)
 
+**[在线演示 · 调整验证预算](https://1766421040-ux.github.io/1766421040-ux/replay/patchqueue.html)** · [全部项目](https://1766421040-ux.github.io/1766421040-ux/#projects)
+
 **下一次验证，留给哪份补丁？** 一批代码问题各有多份候选修复。首选失败后，再验一份备选方案，就可能让另一个问题失去首次验证机会。PatchQueue 用本地 SQLite 队列分配验证次数，解释每次选择，记录验收反馈。你负责保管补丁、运行验收程序。
 
 **默认先给每个问题一次机会。** 固定每题的候选顺序后，允许提前重试让 540 道留出题中的通过数从 63 增至 66，但有 102 题一次都没验。换用另一组模型、框架和问题来源，在 498 题上，通过数从 287 降至 274。

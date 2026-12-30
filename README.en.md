@@ -2,6 +2,8 @@
 
 [简体中文](README.md) · **English** · [Download the offline replay](https://raw.githubusercontent.com/1766421040-ux/patchqueue/main/reports/replay.html) · [Results by policy](reports/summary.csv)
 
+**[Change the check budget (Chinese demo)](https://1766421040-ux.github.io/1766421040-ux/replay/patchqueue.html)** · [All projects](https://1766421040-ux.github.io/1766421040-ux/?lang=en#projects)
+
 **Which patch gets the next verification slot?** When several issues each have candidate fixes, a second attempt on one issue can displace the first attempt on another. PatchQueue keeps a local SQLite queue, explains each choice and records the verifier's response. You supply the candidates and run the verifier.
 
 **The default gives each issue a first turn.** With identical candidate rankings, early retries raised the number of issues with a recorded pass from 63 to 66 on a 540-issue holdout. They also left 102 issues untouched. On 498 issues from a different model, framework and issue mix, the count fell from 287 to 274.
