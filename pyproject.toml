@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "patchqueue"
+version = "1.0.0"
+description = "SQLite queue for spending a verification budget on existing patch candidates."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+license-files = ["NOTICE.md", "data/ATTRIBUTION.md", "data/LICENSE-results"]
+
+[project.scripts]
+patchqueue = "patchqueue.__main__:main"
+
+[tool.setuptools]
+packages = ["patchqueue"]
+
+[tool.setuptools.package-data]
+patchqueue = ["weights.json", "reference.json"]

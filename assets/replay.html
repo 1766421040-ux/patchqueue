@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>PatchQueue · 下一次验证，留给哪道题？</title>
+<style>
+:root{--ink:#172937;--muted:#50616d;--rule:#dce2e2;--paper:#f4f6f5;--w:#fff;--a:#007769;--b:#ae461a;--tinta:#e6f5f0;--tintb:#fbefe7;--nav:#112e39;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,header>div,footer>div{width:min(1200px,94%);margin:auto}
+header{background:var(--nav);color:#fff}
+header>div{height:57px;display:flex;align-items:center;gap:12px}
+header strong{font-size:18px;letter-spacing:-.4px}
+header span{font-size:13px;color:#bbd0d4;border-left:1px solid #6a858f;padding-left:14px}
+header .tag{margin-left:auto;border:0;padding-left:0;display:flex;gap:9px;align-items:center;font-size:12px}
+.tag:before{content:"";width:7px;height:7px;border-radius:50%;background:#8ce6bd}
+button,select,input{font:inherit;cursor:pointer;color:inherit;max-width:100%}
+button,select{background:var(--w);border:1px solid #cdd6d7;border-radius:8px;min-height:36px;padding:6px 12px;font-size:14px}
+button{font-weight:550;white-space:nowrap}
+button:hover:not(:disabled),select:hover{border-color:var(--a);box-shadow:0 0 0 1px #00776925}
+button[aria-pressed="true"]{background:var(--nav);border-color:var(--nav);color:white}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #b67822;outline-offset:2px}
+select{padding-right:22px;text-overflow:ellipsis}
+a{color:var(--a);text-underline-offset:3px}
+p,h1,h2,h3{margin:0}
+h1{font-size:clamp(26px,3vw,36px);line-height:1.26;letter-spacing:-1.1px;font-weight:730}
+h2{font-size:20px;letter-spacing:-.4px;line-height:1.3}
+h3{font-size:15px;line-height:1.4}
+.small,small{color:var(--muted);font-size:13px}
+.mono,code{font-family:var(--mono);font-size:.92em;font-variant-numeric:tabular-nums}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:26px 0 18px}
+.hero p{margin-top:8px;color:var(--muted);max-width:710px}
+.source{min-width:min(320px,100%);display:grid;gap:4px}
+.source select{height:42px;font-size:15px;font-weight:650}
+.source label{font-size:12px;color:var(--muted)}
+.source-info{display:flex;gap:12px;align-items:center;justify-content:space-between;background:#e8edec;border-radius:10px;padding:11px 15px;margin-bottom:14px}
+#scope{color:#304653;font-size:13px}
+.presets{display:flex;gap:6px;flex-wrap:wrap;flex-shrink:0}
+.presets button{font-size:13px;padding:5px 10px;min-height:33px}
+.panel{background:white;border:1px solid var(--rule);border-radius:16px;padding:22px 24px;margin-bottom:16px}
+.headrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.budget-title{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;font-size:15px}
+#budgetLabel{font-weight:740;font-size:33px;letter-spacing:-1px;line-height:1}
+#multiple{font:13px var(--mono);color:var(--muted)}
+.chips{display:flex;gap:6px}
+.chips button{min-height:34px;font-size:13px;padding:5px 12px}
+.slider{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;margin:12px 0 21px}
+.slider button{padding:0;min-width:34px;min-height:32px;font:20px var(--mono)}
+#budget{width:100%;accent-color:var(--a);height:25px;margin:0}
+.compare{display:grid;grid-template-columns:minmax(375px,.85fr) minmax(0,1.25fr);gap:27px;align-items:stretch}
+.cards{display:grid;gap:12px}
+.box{background:var(--tint);border-radius:12px;padding:14px 17px;min-width:0}
+.a{--tone:var(--a);--tint:var(--tinta)}
+.b{--tone:var(--b);--tint:var(--tintb)}
+.box label{display:flex;align-items:center;gap:7px}
+.box select{min-height:32px;padding:4px 18px 4px 8px;border-color:transparent;background:#ffffffa8;color:var(--ink);font-size:14px;font-weight:650}
+.pill{display:inline-grid;place-items:center;color:white;background:var(--tone);width:24px;height:24px;border-radius:6px;font:600 15px var(--mono);flex:0 0 auto}
+.total{display:flex;align-items:baseline;gap:6px;white-space:nowrap;font-size:13px}
+.total strong{color:var(--tone);font-size:32px;line-height:1;letter-spacing:-1px}
+.rule{font-size:12px;color:#405862;margin:6px 0 9px;line-height:1.45}
+.metric{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;border-top:1px solid #153c4526;padding-top:8px}
+.metric span{display:block;font-size:12px;color:#3c555b}
+.metric b{display:block;font-size:19px;line-height:1.25}
+.chart{min-width:0;display:flex;flex-direction:column;justify-content:space-between}
+.charttop{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap}
+.legend{display:flex;gap:14px;align-items:center;font-size:12px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend span:before{content:"";width:14px;border-top:3px solid var(--tone)}
+.legend .b:before{border-top-style:dashed}
+.legend .upper:before{border-top:1px dashed #87999d}
+#trend{width:100%;height:254px;display:block;overflow:visible;touch-action:pan-y;cursor:crosshair}
+#trend text{font-size:11px;fill:#4a6166;font-family:var(--mono)}
+#comparison{font-size:15px;font-weight:640;line-height:1.55;color:#153b49}
+#spent{margin-top:3px}
+.footnote{border-top:1px solid var(--rule);padding-top:12px;margin-top:17px;color:var(--muted);font-size:13px}
+#pairedText{margin-top:7px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:16px 0}
+.seg button{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 15px;border-radius:10px;min-height:49px;font-size:14px}
+.seg button strong{font:650 21px var(--mono)}
+.seg .a[aria-pressed="true"],.seg .b[aria-pressed="true"]{background:var(--tone);border-color:var(--tone)}
+.lookup{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:9px;margin-bottom:9px}
+#issue{width:100%;font-family:var(--mono);padding-left:12px;font-size:13px}
+#count{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13px;color:var(--muted)}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;margin-top:4px;font-size:14px;white-space:nowrap}
+th,td{text-align:right;padding:11px 10px;border-bottom:1px solid #e6eaea}
+th{background:#f2f5f4;font-size:12px;font-weight:610;color:#445961;vertical-align:middle}
+th:first-child,td:first-child{text-align:left}
+tbody tr:last-child td{border:0}
+td.out{font-weight:600}
+.positive{color:#006a54}
+.negative{color:#8d391b}
+.wait{color:#7e8f94}
+td.out small{display:block;line-height:1.3;font-weight:400;font-size:12px}
+tbody tr:hover{background:#f7f9f8}
+#history{margin:11px 0 0;color:#3d5762;line-height:1.55;font-size:13px}
+.leadA{background:var(--tinta)}
+.leadB{background:var(--tintb)}
+.name{display:inline-flex;align-items:center;gap:6px}
+.thinPill{font:600 11px var(--mono);color:var(--tone)}
+#all{margin-top:12px}
+#all tr td:nth-child(2){font-weight:700}
+#all tr:last-child td{border-top:2px dashed #b3c1c5}
+#all th:nth-last-child(-n+2),#all td:nth-last-child(-n+2){color:#56656d}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:20px}
+.notes>div{border-top:2px solid #8a9fa1;padding-top:12px}
+.notes p{margin-top:7px;font-size:14px;color:#425964}
+footer{padding:8px 0 26px}
+footer p{color:var(--muted);font-size:12px;margin:6px 0}
+noscript{display:block;padding:20px;text-align:center}
+@media(max-width:1000px){
+.compare{grid-template-columns:minmax(343px,.95fr) minmax(0,1fr);gap:17px}
+.panel{padding:18px}
+.box{padding:13px}
+.source-info{align-items:flex-start;flex-direction:column;gap:9px}
+.metric span{font-size:11px}
+h1{font-size:30px}
+}
+@media(max-width:790px){
+main,header>div,footer>div{width:94%}
+header>div{height:48px;gap:9px}
+header span:not(.tag){display:none}
+.hero{flex-direction:column;align-items:stretch;gap:12px;margin:19px 0 12px}
+.source{min-width:0}
+.source label{display:none}
+.hero p{font-size:14px}
+.compare{grid-template-columns:1fr}
+.chart{order:-1}
+#trend{height:222px}
+#comparison{font-size:14px}
+.seg{grid-template-columns:1fr 1fr}
+.notes{grid-template-columns:1fr}
+.lookup{grid-template-columns:1fr auto auto}
+#issue{grid-column:1/-1;grid-row:1}
+.panel{padding:16px}
+h1{font-size:27px}
+h2{font-size:19px}
+table{font-size:13px}
+th,td{padding:9px 8px}
+.budget-title{gap:6px}
+.chips{flex:1 0 100%}
+.chips button{flex:1;padding-left:7px;padding-right:7px}
+.slider{margin:10px 0 16px;gap:9px}
+}
+@media(max-width:405px){
+h1{font-size:24px}
+#budgetLabel{font-size:31px}
+.panel{padding:14px 12px}
+.seg button{font-size:13px;padding:9px}
+.seg button strong{font-size:18px}
+.presets button{font-size:12px;padding:5px 7px}
+.box{padding:12px}
+.box select{font-size:13px;padding-right:8px}
+.total strong{font-size:27px}
+}
+@media print{body{background:white} .panel{break-inside:avoid} button{display:none} .scroll{overflow:visible} header{color:#000} header .tag{color:#333} table{font-size:11px}}
+</style>
+</head>
+<body>
+<header><div>
+<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="#7cdabf" stroke-width="3" stroke-linecap="round" d="M3 6h20M3 15h10M3 24h7"/><path d="m16 21 4 4 9-12" stroke="white" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>
+<strong>PatchQueue</strong><span>代码修复队列 · 预算实验</span><span class="tag">本地回放</span>
+</div></header>
+<noscript>启用 JavaScript 即可离线切换策略和预算。也可直接查看配套的 summary.csv。</noscript>
+<main>
+<section class="hero">
+<div><h1>下一次验证，留给哪道题？</h1><p>同一道题已有多份修复候选。验证一份消耗一次额度，首份通过后整题退出。<br>把一次重试留给失败的题，可能让另一题失去第一次机会。</p></div>
+<div class="source"><label for="cohort">回放数据</label><select id="cohort" aria-label="回放数据">
+<option value="holdout">主实验 · 按仓库标识留出</option>
+<option value="strict">加严 · 排除同名项目</option>
+<option value="stage1">外推 · 更换模型与框架</option>
+<option value="stage2">补充 · 按前一阶段筛选</option>
+<option value="only70">补充 · 仅 70B 模型</option>
+<option value="eight">补充 · 每题八份候选</option>
+</select></div>
+</section>
+<aside class="source-info"><div id="scope"></div><div class="presets">
+<button type="button" id="mainPreset">回到主实验</button><button type="button" id="equalPreset">同分的代价</button><button type="button" id="externalPreset">换模型后</button><button type="button" id="challengePreset">事后对照</button>
+</div></aside>
+<section class="panel" aria-label="预算与策略">
+<div class="headrow">
+<div class="budget-title"><label for="budget">可用额度</label><output id="budgetLabel" for="budget"></output><span>次</span><span id="multiple"></span></div>
+<div class="chips" aria-label="常用预算">
+<button type="button" data-ratio="0.5">半轮</button>
+<button type="button" data-ratio="1">一轮</button>
+<button type="button" data-ratio="1.5">一轮半</button>
+<button type="button" data-ratio="2">两轮</button>
+</div>
+</div>
+<div class="slider"><button id="less" type="button" aria-label="减少一次额度">−</button>
+<input id="budget" type="range" min="0" value="0" step="1">
+<button id="more" type="button" aria-label="增加一次额度">+</button></div>
+<div class="compare">
+<div class="cards" id="cards"></div>
+<div class="chart">
+<div class="charttop"><h3>累计通过题数</h3><div class="legend"><span class="a">A</span><span class="b">B</span><span class="upper">事后上限</span></div></div>
+<svg id="trend" role="img" aria-label="预算与累计通过题数"></svg>
+<div><p id="comparison" aria-live="polite"></p><p class="small" id="spent"></p></div>
+</div>
+</div>
+<p class="footnote" id="bounds"></p>
+</section>
+<section class="panel" aria-labelledby="paired">
+<div class="headrow"><h2 id="paired">把总数拆到每一道题</h2><span class="small">只列当前额度内已揭晓的验收结果</span></div>
+<p id="pairedText" class="small"></p>
+<div class="seg" id="tabs">
+<button type="button" class="a" data-filter="a">仅 A 通过<strong></strong></button>
+<button type="button" class="b" data-filter="b">仅 B 通过<strong></strong></button>
+<button type="button" data-filter="both">均通过<strong></strong></button>
+<button type="button" data-filter="none">均未通过<strong></strong></button>
+</div>
+<div class="lookup">
+<span id="count"></span>
+<select id="issue" aria-label="问题编号"></select>
+<button type="button" id="previous">上一题</button><button type="button" id="next">下一题</button></div>
+<div class="scroll" tabindex="0" role="region" aria-label="逐候选送验记录">
+<table><thead><tr>
+<th>候选编号</th><th>步数</th><th>产品文件</th><th>改后运行 / 测试</th><th>末次检查</th><th>初始分数</th><th>A 的验收</th><th>B 的验收</th>
+</tr></thead><tbody id="evidence"></tbody></table>
+</div>
+<p id="history"></p>
+<p class="footnote">候选按初始分数降序展示。末次检查来自生成记录，“成功信号”也可能来自普通脚本。验收列才显示送验序号与独立测试结果。未送验和失败都可能使一题暂时未通过。分数只用于排序，换模型后可能严重失准。</p>
+</section>
+<section class="panel" aria-labelledby="full">
+<div class="headrow"><h2 id="full">七种原策略与一个事后对照</h2><span id="gridnote" class="small"></span></div>
+<div class="scroll" tabindex="0" role="region" aria-label="七种策略统计">
+<table id="all"><thead><tr><th>策略</th><th>通过题数</th><th>首次通过</th><th>重试通过</th><th>重试次数</th><th>未尝试题</th><th>消耗</th><th>一轮均值</th><th>一轮范围</th></tr></thead><tbody></tbody></table>
+</div>
+<p class="footnote">虚线后的校准折扣为看到首轮结果后增加的对照。系数仅用校准仓中首份失败后的 748 次第二份验收估计。前七列取固定顺序种子 0。末两列始终用题数等额的预算，改变题间轮询、随机次序和平分次序共 32 次。均值和范围只反映顺序的影响。</p>
+<div class="notes">
+<div><h3>第一份失败后，第二份还有多少机会？</h3><p id="diag"></p></div>
+<div><h3>换一批候选，分数还能照搬吗？</h3><p id="shift"></p></div>
+<div><h3>每题均匀随机验一份会怎样？</h3><p id="uniform"></p></div>
+<div><h3>复杂的更新值得保留吗？</h3><p id="stronger"></p></div>
+</div>
+</section>
+</main>
+<footer><div>
+<p><strong>如何解读</strong>　页面对固定种子下的记录取前缀。候选已经生成，计费单位是一次验证。没有重跑补丁，无法据此推断运行秒数、实际节省费用或真实缺陷修复率。</p>
+<p><strong>来源</strong>　Serkan Peker 的 <a target="_blank" rel="noopener noreferrer" href="https://github.com/speker/done-claims/tree/7513000df8c2c1c105a2e2a91863b5308e1a50ca/projects/done-claims/results">done-claims 测量表</a>，第一阶段源自 Nebius <a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/datasets/nebius/SWE-agent-trajectories/tree/68195a1450865274106246d0d0296a1d6807b88e">SWE-agent-trajectories</a>，依 <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 使用。这里筛选已提交或已完成的记录，匿名化候选标识，新增模型分数、调度轨迹与对照统计。</p>
+</div></footer>
+<script id="records" type="application/json">__PATCHQUEUE_DATA__</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const db = JSON.parse($("records").textContent);
+const labels = {
+  shared:["失败后更新","高分候选失败后，按同题共同困难的假设下调其余候选。"],
+  "round-ranked":["题内排序轮询","先给每题一次机会。题间按种子轮询，题内优先验证分数高的候选。"],
+  frontier:["轮内按分数排","先给每题一次机会。同轮内优先尝试分数高的候选。"],
+  static:["全局静态排序","每次送验剩余候选中初始分数最高的一份。"],
+  discount:["固定折扣","同题每失败一次，其余候选的分数再乘 0.9。"],
+  "round-random":["随机轮询","先给每题一次机会。题间轮询和题内顺序都按种子打乱。"],
+  random:["随机候选","打乱全部候选的顺序，跳过已通过的问题。"],
+  calibrated:["事后 · 校准折扣","每失败一次乘 0.285。只用校准仓估计，提出这项比较时已看过主结果。"]
+};
+const scopes = {
+  holdout:"按完整仓库标识留出，每题三份。含两个派生仓库的 10 题，另有加严复算。",
+  strict:"另剔除同名派生仓库的 10 题，保留原权重，重新分配预算。",
+  stage1:"Claude Code 与 gpt-oss-120b。1,500 次中取 1,437 次完成记录，另有两题没有完成记录。",
+  stage2:"由外推集中出现过未自检的题筛出。1,176 次中取 1,103 次完成记录，与外推集有同题。",
+  only70:"同一批留出问题，重新限制模型并按原规则抽样。与主实验重叠。",
+  eight:"留出仓库中至少有八份候选的题，按原规则每题抽八份。与主实验重叠。"
+};
+const explanations = {
+  holdout:"",
+  strict:"排除派生仓库属于事后检查。",
+  stage1:"一轮额度下，每次移出一个仓库重排，失败后更新始终比题内排序轮询低 2.10 至 3.75 个百分点。十二个仓库不足以代表所有框架。",
+  stage2:"这些题按前一阶段的自检行为筛选，单列压力表现，不与外推集相加。",
+  only70:"移除其他规模的模型后，排序与分配的效果仍须分开读。此处的题和主实验相同。",
+  eight:"八候选要求改变了入选题目。这里的差异同时包含候选数量和题目构成的变化。"
+};
+const keys = Object.keys(labels);
+const pct = value => (100*value).toFixed(1)+"%";
+const asScore = value => value.toFixed(3);
+function node(tag,content,cls){
+  const e=document.createElement(tag);
+  if(content!==undefined)e.textContent=content;
+  if(cls)e.className=cls;
+  return e;
+}
+const add = (parent,tag,content,cls) => parent.appendChild(node(tag,content,cls));
+function initStrategy(side){
+  const box=add($("cards"),"div",undefined,"box "+side);
+  const title=add(box,"div",undefined,"headrow");
+  const label=add(title,"label");
+  add(label,"span",side.toUpperCase(),"pill");
+  const select=add(label,"select");
+  select.id="policy"+side;
+  select.setAttribute("aria-label","策略 "+side.toUpperCase());
+  for(const key of keys)select.add(new Option(labels[key][0],key));
+  const line=add(title,"div",undefined,"total");
+  add(line,"strong").id="solved"+side;
+  add(line,"span","题通过");
+  add(box,"p",undefined,"rule").id="rule"+side;
+  const metrics=add(box,"div",undefined,"metric");
+  for(const [k,name] of [["first","首次通过"],["later","重试通过"],["retries","重试次数"],["untouched","未尝试题"]]){
+    const col=add(metrics,"div");
+    add(col,"span",name);
+    add(col,"b").id=k+side;
+  }
+  select.addEventListener("change",()=>{selected=-1;filter="a";paint()});
+}
+for(const k of ["a","b"])initStrategy(k);
+let dataset, n, budget, metrics, left, right, allPairs, filter="a", selected=-1;
+let curves={}, pools=[], geometry;
+const ratioButtons=[...document.querySelectorAll("[data-ratio]")];
+const filterButtons=[...document.querySelectorAll("[data-filter]")];
+function loadCohort(name,ratio){
+  $("cohort").value=name;
+  dataset=db.sets[name];
+  n=dataset.names.length;
+  budget=Math.floor(n*ratio);
+  selected=-1;
+  filter="a";
+  $("scope").textContent=n+" 题 · "+dataset.repositories+" 个仓库 · "+dataset.c.length+" 份候选　"+scopes[name];
+  $("budget").max=2*n;
+  curves={};
+  pools=Array.from({length:n},()=>[]);
+  dataset.c.forEach((row,k)=>pools[row[0]].push(k));
+  for(const pool of pools)pool.sort((i,j)=>dataset.c[j][2]-dataset.c[i][2]);
+  for(const p of keys){
+    const steps=[0];
+    for(const row of dataset.events[p])steps.push(steps[steps.length-1]+row[3]);
+    while(steps.length<=2*n)steps.push(steps[steps.length-1]);
+    curves[p]=steps;
+  }
+  const d=dataset.diag;
+  $("diag").textContent="取轮内按分数排的完整两轮轨迹。第一份失败且可再试的 "+d.n+" 题中，第二份通过 "+d.passes+" 题（"+pct(d.observed)+"）。静态均分 "+pct(d.static.mean)+"，更新后均分 "+pct(d.shared.mean)+"。均方误差分别为 "+d.static.brier.toFixed(4)+" 和 "+d.shared.brier.toFixed(4)+"，越低越好。";
+  const shift=dataset.shift;
+  $("uniform").textContent="在这一固定候选池内，若每题独立抽一份，期望通过 "+dataset.uniform.expected.toFixed(2)+" 题，标准差为 "+dataset.uniform.sd.toFixed(2)+" 题。达到或超过失败后更新的 "+dataset.uniform.at_least+" 题的概率为 "+pct(dataset.uniform.probability)+"。这只是固定池下的随机分配概率。";
+  $("stronger").textContent="本批一轮额度下，失败后更新通过 "+curves.shared[n]+" 题，事后增加的校准折扣通过 "+curves.calibrated[n]+" 题。原留出集每题重抽三份候选 128 次，两个策略的平均通过题数分别为 76.33 和 76.23，更新方法赢 55 次、平 27 次、输 46 次。";
+  $("shift").textContent="本批各题首选的平均分为 "+pct(dataset.first.predicted)+"，实际首选通过率为 "+pct(dataset.first.observed)+"。拟合样本中生成步数的第 95 百分位为 "+db.fit.p95_steps+" 步。本批 "+pct(shift.above_fit_p95)+" 的候选超过该值。最后一次修改后运行测试的比例从拟合样本的 "+pct(db.fit.ran_tests)+" 变为 "+pct(shift.ran_tests)+"。这些差异只能提示数据分布变了。";
+  paint();
+}
+function scenario(name,against){
+  $("policya").value="shared";
+  $("policyb").value=against;
+  loadCohort(name,1);
+}
+function at(p,b){
+  const events=dataset.events[p],spent=Math.min(b,events.length);
+  const pass=new Set(),attempts=new Map(),byIssue=new Map();
+  let first=0;
+  for(let i=0;i<spent;i++){
+    const [candidate,rank,priority,ok]=events[i];
+    const iid=dataset.c[candidate][0];
+    if(ok){pass.add(iid);if(rank===1)first++}
+    if(!byIssue.has(iid))byIssue.set(iid,[]);
+    byIssue.get(iid).push(candidate);
+    attempts.set(candidate,{rank,priority,ok,number:i+1});
+  }
+  return {spent,pass,attempts,byIssue,first,solved:pass.size,later:pass.size-first,
+          retries:spent-byIssue.size,untouched:n-byIssue.size};
+}
+function updateCards(){
+  for(const [s,k] of [["a",left],["b",right]]){
+    $("rule"+s).textContent=labels[k][1];
+    for (const v of ["solved","first","later","retries","untouched"])$(v+s).textContent=metrics[k][v];
+  }
+}
+function svg(tag,attrs,content){
+  const el=document.createElementNS("http://www.w3.org/2000/svg",tag);
+  for(const key of Object.keys(attrs))el.setAttribute(key,attrs[key]);
+  if(content!==undefined)el.textContent=content;
+  return $("trend").appendChild(el);
+}
+function draw(){
+  if(!dataset)return;
+  const canvas=$("trend"),w=canvas.clientWidth,h=canvas.clientHeight;
+  if(w<80||h<80)return;
+  const x0=31,x1=w-16,y0=17,y1=h-26;
+  geometry={x0,x1};
+  const cap=dataset.possible;
+  const x=k=>x0+(x1-x0)*k/(2*n);
+  const y=v=>y1-(y1-y0)*v/cap;
+  canvas.textContent="";
+  canvas.setAttribute("viewBox","0 0 "+w+" "+h);
+  canvas.setAttribute("aria-label","横轴为额度 0 至 "+(2*n)+" 次，纵轴为累计通过题数。当前 "+budget+" 次，A 通过 "+metrics[left].solved+" 题，B 通过 "+metrics[right].solved+" 题。");
+  const line=(x1,y1,x2,y2,stroke,other={})=>svg("line",{x1,y1,x2,y2,stroke,...other});
+  const text=(x,y,s,anchor="middle")=>svg("text",{x,y,"text-anchor":anchor},s);
+  for(let j=0;j<=4;j++){
+    const level=Math.round(cap*j/4);
+    line(x0,y(level),x1,y(level),"#e1e8e8");
+    text(x0-7,y(level)+4,level,"end");
+    const k=Math.floor(n*j/2);
+    if(w>335||j%2===0)text(x(k),y1+17,k);
+  }
+  svg("path",{d:"M"+x0+" "+y1+"L"+x(cap)+" "+y0+"H"+x1,fill:"none",stroke:"#74898b","stroke-width":1.3,"stroke-dasharray":"3 4"});
+  line(x(budget),y0,x(budget),y1,"#657a80",{"stroke-width":1.1});
+  for(const [side,p,color] of [["a",left,"#007769"],["b",right,"#ae461a"]]){
+    const d=curves[p];let path="M"+x0+","+y1;
+    for(let i=1;i<d.length;i++)if(d[i]!==d[i-1])path+="H"+x(i).toFixed(2)+"V"+y(d[i]).toFixed(2);
+    path+="H"+x1;
+    svg("path",{d:path,fill:"none",stroke:color,"stroke-width":side==="a"?2.35:2.2,"stroke-dasharray":side==="b"?"6 4":"none","stroke-linejoin":"round"});
+  }
+  for(const [p,color,r] of [[left,"#007769",6.6],[right,"#ae461a",4.1]]){
+    svg("circle",{cx:x(budget),cy:y(curves[p][budget]),r,fill:color,stroke:"#fff","stroke-width":1.2});
+  }
+}
+function updateGrid(){
+  const body=$("all").tBodies[0];
+  body.textContent="";
+  for(const p of keys){
+    const m=metrics[p],orders=dataset.orders[p];
+    const row=add(body,"tr",undefined,p===left?"leadA":p===right?"leadB":"");
+    const cell=add(row,"td");
+    const group=add(cell,"span",undefined,"name");
+    add(group,"span",labels[p][0]);
+    if(p===left)add(group,"span","A","thinPill a");
+    if(p===right)add(group,"span","B","thinPill b");
+    for(const num of [m.solved,m.first,m.later,m.retries,m.untouched,m.spent,orders[0].toFixed(2),orders[1]+"–"+orders[2]])add(row,"td",num);
+  }
+}
+function attemptCell(row,id,m){
+  const step=m.attempts.get(id);
+  const cell=add(row,"td",undefined,"out");
+  if(!step){add(cell,"span","未送验","wait");return}
+  add(cell,"span","#"+step.number+" "+(step.ok?"通过":"失败"),step.ok?"positive":"negative");
+  add(cell,"small","第 "+step.rank+" 份"+(step.priority===null?"":" · 优先值 "+asScore(step.priority)));
+}
+function issueStory(label,key,iid){
+  const m=metrics[key], checks=m.byIssue.get(iid)||[];
+  if(!checks.length)return label+" 尚未尝试这道题";
+  const latest=m.attempts.get(checks[checks.length-1]);
+  return label+" 已尝试 "+checks.length+" 份，"+(latest.ok?"通过后停止":checks.length===pools[iid].length?"已无候选":"仍有 "+(pools[iid].length-checks.length)+" 份未试");
+}
+function updateIssue(){
+  const ids=allPairs[filter], i=ids.indexOf(selected);
+  $("count").textContent="第 "+(i+1)+" / "+ids.length+" 题";
+  $("previous").disabled=i===0;
+  $("next").disabled=i===ids.length-1;
+  $("issue").value=String(selected);
+  const body=$("evidence");
+  body.textContent="";
+  for(const id of pools[selected]){
+    const c=dataset.c[id];
+    const row=add(body,"tr");
+    add(row,"td",c[1],"mono");
+    add(row,"td",c[3]);
+    add(row,"td",c[4]);
+    add(row,"td",c[7]+" / "+c[8]);
+    add(row,"td",({pass:"成功信号",fail:"失败信号",unknown:"未知",none:"未运行"})[c[9]]);
+    add(row,"td",asScore(c[2]),"mono");
+    attemptCell(row,id,metrics[left]);
+    attemptCell(row,id,metrics[right]);
+  }
+  $("history").textContent=issueStory("A",left,selected)+"。"+issueStory("B",right,selected)+"。";
+}
+function updateChoices(){
+  const options=allPairs[filter],choosing=$("issue");
+  if(!options.includes(selected))selected=options[0];
+  choosing.textContent="";
+  const fragment=document.createDocumentFragment();
+  for(const index of options)fragment.appendChild(new Option(dataset.names[index],String(index)));
+  choosing.appendChild(fragment);
+  for(const button of filterButtons){
+    const k=button.dataset.filter;
+    button.querySelector("strong").textContent=allPairs[k].length;
+    button.disabled=allPairs[k].length===0;
+    button.setAttribute("aria-pressed",String(filter===k));
+  }
+  updateIssue();
+}
+function pair(){
+  allPairs={a:[],b:[],both:[],none:[]};
+  const a=metrics[left].pass,b=metrics[right].pass;
+  for(let i=0;i<n;i++){
+    const which=a.has(i)?(b.has(i)?"both":"a"):(b.has(i)?"b":"none");
+    allPairs[which].push(i);
+  }
+  const delta=allPairs.a.length-allPairs.b.length;
+  $("pairedText").textContent="A 独有 "+allPairs.a.length+" 题，B 独有 "+allPairs.b.length+" 题，净差 "+(delta>0?"+":"")+delta+" 题。选择一类查看送验顺序和结果。";
+  if(!allPairs[filter].length)filter=Object.keys(allPairs).find(k=>allPairs[k].length);
+  updateChoices();
+}
+function pairedInterval(){
+  const block=dataset.tieComparison;
+  if(!block)return "";
+  const against=left==="shared"?right:right==="shared"?left:null;
+  if(budget!==n||!block.stable[against]){
+    return "按仓库重采样的比较只在一轮额度下提供。任选失败后更新与排序轮询、静态或折扣中的一种对照即可查看。";
+  }
+  function endpoints(arm){
+    const q=block[arm][against].pp_025_500_975;
+    const pair=left==="shared"?[q[0],q[2]]:[-q[2],-q[0]];
+    return pair.map(x=>(x<0?"−":x>0?"+":"")+Math.abs(x).toFixed(2)).join(" 至 ");
+  }
+  return "同一批仓库抽样 500 次，A 减 B 的通过率差取 2.5% 和 97.5% 分位数。原流程同时重排平分次序，区间为 "+endpoints("rehashed")+" 个百分点。事后固定原次序复算，区间为 "+endpoints("stable")+" 个百分点。";
+}
+function paint(){
+  left=$("policya").value;
+  right=$("policyb").value;
+  metrics=Object.fromEntries(keys.map(k=>[k,at(k,budget)]));
+  $("budget").value=budget;
+  $("budgetLabel").textContent=budget;
+  $("multiple").textContent="≈ "+(budget/n).toFixed(2)+" × "+n+" 题";
+  $("less").disabled=budget===0;
+  $("more").disabled=budget===2*n;
+  for(const btn of ratioButtons)btn.setAttribute("aria-pressed",String(budget===Math.floor(n*Number(btn.dataset.ratio))));
+  const a=metrics[left],b=metrics[right],diff=a.solved-b.solved,omitted=a.untouched-b.untouched;
+  const title=diff===0?"A、B 通过题数相同":"A 比 B "+(diff>0?"多":"少")+"通过 "+Math.abs(diff)+" 题";
+  const cost=omitted===0?"两者均有 "+a.untouched+" 题未获尝试":"A 的未尝试题比 B "+(omitted>0?"多":"少")+" "+Math.abs(omitted)+" 道";
+  $("comparison").textContent=title+"，"+cost+"。";
+  $("spent").textContent="实际消耗　A "+a.spent+" 次 · B "+b.spent+" 次。候选用完即可提前结束。";
+  $("bounds").textContent="一轮指额度等于题数。若预先知道所有结果，目前最多可以通过 "+Math.min(budget,dataset.possible)+" 题。"+explanations[$("cohort").value]+pairedInterval();
+  $("gridnote").textContent="当前额度 "+budget+" 次 · 一轮 "+n+" 次";
+  updateCards();draw();updateGrid();pair();
+}
+function setBudget(value){
+  budget=Math.min(Math.max(Math.round(value),0),2*n);
+  paint();
+}
+$("cohort").addEventListener("change",e=>loadCohort(e.target.value,budget/n));
+$("budget").addEventListener("input",event=>setBudget(Number(event.target.value)));
+$("less").addEventListener("click",()=>setBudget(budget-1));
+$("more").addEventListener("click",()=>setBudget(budget+1));
+$("trend").addEventListener("click",event=>{
+  if(!geometry)return;
+  const dx=event.clientX-$("trend").getBoundingClientRect().left;
+  setBudget(2*n*(dx-geometry.x0)/(geometry.x1-geometry.x0));
+});
+for(const btn of ratioButtons)btn.addEventListener("click",()=>setBudget(Math.floor(n*Number(btn.dataset.ratio))));
+for(const btn of filterButtons)btn.addEventListener("click",()=>{filter=btn.dataset.filter;selected=-1;updateChoices()});
+$("issue").addEventListener("change",e=>{selected=Number(e.target.value);updateIssue()});
+for(const [name,d] of [["previous",-1],["next",1]]){
+  $(name).addEventListener("click",()=>{
+    const list=allPairs[filter],i=list.indexOf(selected);
+    if(i+d>=0&&i+d<list.length){selected=list[i+d];updateIssue()}
+  });
+}
+$("mainPreset").addEventListener("click",()=>scenario("holdout","round-ranked"));
+$("equalPreset").addEventListener("click",()=>scenario("holdout","static"));
+$("externalPreset").addEventListener("click",()=>scenario("stage1","round-ranked"));
+$("challengePreset").addEventListener("click",()=>scenario($("cohort").value,"calibrated"));
+window.addEventListener("resize",draw);
+scenario("holdout","round-ranked");
+</script>
+</body>
+</html>

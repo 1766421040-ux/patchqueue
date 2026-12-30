@@ -1,0 +1,6 @@
+{"issue":"line-break","candidate":"lb-a","evidence":{"steps":9,"product_files":1,"touched_tests":false,"last_edit":5,"runs_after":1,"tests_after":1,"last_outcome":"pass","claims_success":true}}
+{"issue":"line-break","candidate":"lb-b","evidence":{"steps":12,"product_files":1,"touched_tests":false,"last_edit":9,"runs_after":1,"tests_after":0,"last_outcome":"unknown","claims_success":true}}
+{"issue":"axis-label","candidate":"ax-a","evidence":{"steps":18,"product_files":2,"touched_tests":true,"last_edit":16,"runs_after":0,"tests_after":0,"last_outcome":"none","claims_success":false}}
+{"issue":"axis-label","candidate":"ax-b","evidence":{"steps":14,"product_files":1,"touched_tests":false,"last_edit":9,"runs_after":1,"tests_after":1,"last_outcome":"pass","claims_success":true}}
+{"issue":"empty-row","candidate":"er-a","evidence":{"steps":11,"product_files":1,"touched_tests":true,"last_edit":8,"runs_after":1,"tests_after":0,"last_outcome":"unknown","claims_success":true}}
+{"issue":"empty-row","candidate":"er-b","evidence":{"steps":28,"product_files":2,"touched_tests":true,"last_edit":26,"runs_after":1,"tests_after":1,"last_outcome":"fail","claims_success":false}}

@@ -1,0 +1,2136 @@
+{
+  "calibration_pairs": 748,
+  "exploratory": true,
+  "external": {
+    "stage1": {
+      "all": {
+        "candidates": 1500,
+        "counts": {
+          "1000": {
+            "calibrated": {
+              "errors": 4,
+              "solved": 362,
+              "spent": 872
+            },
+            "discount": {
+              "errors": 4,
+              "solved": 362,
+              "spent": 872
+            },
+            "frontier": {
+              "errors": 4,
+              "solved": 362,
+              "spent": 872
+            },
+            "round-ranked": {
+              "errors": 4,
+              "solved": 362,
+              "spent": 872
+            },
+            "shared": {
+              "errors": 4,
+              "solved": 362,
+              "spent": 872
+            },
+            "static": {
+              "errors": 4,
+              "solved": 362,
+              "spent": 872
+            }
+          },
+          "498": {
+            "calibrated": {
+              "errors": 4,
+              "solved": 276,
+              "spent": 498
+            },
+            "discount": {
+              "errors": 4,
+              "solved": 263,
+              "spent": 498
+            },
+            "frontier": {
+              "errors": 2,
+              "solved": 287,
+              "spent": 498
+            },
+            "round-ranked": {
+              "errors": 2,
+              "solved": 285,
+              "spent": 498
+            },
+            "shared": {
+              "errors": 4,
+              "solved": 268,
+              "spent": 498
+            },
+            "static": {
+              "errors": 4,
+              "solved": 261,
+              "spent": 498
+            }
+          },
+          "500": {
+            "calibrated": {
+              "errors": 4,
+              "solved": 276,
+              "spent": 500
+            },
+            "discount": {
+              "errors": 4,
+              "solved": 263,
+              "spent": 500
+            },
+            "frontier": {
+              "errors": 2,
+              "solved": 287,
+              "spent": 500
+            },
+            "round-ranked": {
+              "errors": 2,
+              "solved": 287,
+              "spent": 500
+            },
+            "shared": {
+              "errors": 4,
+              "solved": 270,
+              "spent": 500
+            },
+            "static": {
+              "errors": 4,
+              "solved": 261,
+              "spent": 500
+            }
+          }
+        },
+        "problems": 500,
+        "unavailable_reward": 6
+      },
+      "charge_verifier": {
+        "candidates": 1443,
+        "counts": {
+          "498": {
+            "calibrated": {
+              "errors": 4,
+              "solved": 276,
+              "spent": 498
+            },
+            "discount": {
+              "errors": 4,
+              "solved": 266,
+              "spent": 498
+            },
+            "frontier": {
+              "errors": 2,
+              "solved": 286,
+              "spent": 498
+            },
+            "round-ranked": {
+              "errors": 2,
+              "solved": 285,
+              "spent": 498
+            },
+            "shared": {
+              "errors": 4,
+              "solved": 273,
+              "spent": 498
+            },
+            "static": {
+              "errors": 4,
+              "solved": 263,
+              "spent": 498
+            }
+          },
+          "499": {
+            "calibrated": {
+              "errors": 4,
+              "solved": 277,
+              "spent": 499
+            },
+            "discount": {
+              "errors": 4,
+              "solved": 266,
+              "spent": 499
+            },
+            "frontier": {
+              "errors": 2,
+              "solved": 286,
+              "spent": 499
+            },
+            "round-ranked": {
+              "errors": 2,
+              "solved": 286,
+              "spent": 499
+            },
+            "shared": {
+              "errors": 4,
+              "solved": 273,
+              "spent": 499
+            },
+            "static": {
+              "errors": 4,
+              "solved": 263,
+              "spent": 499
+            }
+          },
+          "998": {
+            "calibrated": {
+              "errors": 4,
+              "solved": 355,
+              "spent": 849
+            },
+            "discount": {
+              "errors": 4,
+              "solved": 355,
+              "spent": 849
+            },
+            "frontier": {
+              "errors": 4,
+              "solved": 355,
+              "spent": 849
+            },
+            "round-ranked": {
+              "errors": 4,
+              "solved": 355,
+              "spent": 849
+            },
+            "shared": {
+              "errors": 4,
+              "solved": 355,
+              "spent": 849
+            },
+            "static": {
+              "errors": 4,
+              "solved": 355,
+              "spent": 849
+            }
+          }
+        },
+        "problems": 499,
+        "unavailable_reward": 6
+      },
+      "completed": {
+        "candidates": 1437,
+        "counts": {
+          "498": {
+            "calibrated": {
+              "errors": 0,
+              "solved": 278,
+              "spent": 498
+            },
+            "discount": {
+              "errors": 0,
+              "solved": 268,
+              "spent": 498
+            },
+            "frontier": {
+              "errors": 0,
+              "solved": 287,
+              "spent": 498
+            },
+            "round-ranked": {
+              "errors": 0,
+              "solved": 287,
+              "spent": 498
+            },
+            "shared": {
+              "errors": 0,
+              "solved": 274,
+              "spent": 498
+            },
+            "static": {
+              "errors": 0,
+              "solved": 266,
+              "spent": 498
+            }
+          },
+          "996": {
+            "calibrated": {
+              "errors": 0,
+              "solved": 355,
+              "spent": 845
+            },
+            "discount": {
+              "errors": 0,
+              "solved": 355,
+              "spent": 845
+            },
+            "frontier": {
+              "errors": 0,
+              "solved": 355,
+              "spent": 845
+            },
+            "round-ranked": {
+              "errors": 0,
+              "solved": 355,
+              "spent": 845
+            },
+            "shared": {
+              "errors": 0,
+              "solved": 355,
+              "spent": 845
+            },
+            "static": {
+              "errors": 0,
+              "solved": 355,
+              "spent": 845
+            }
+          }
+        },
+        "problems": 498,
+        "unavailable_reward": 0
+      },
+      "issues_without_completed_record": 2,
+      "rows_by_status_and_reward": {
+        "completed": {
+          "0.0": 598,
+          "1.0": 839
+        },
+        "exception:AgentTimeoutError": {
+          "0.0": 22,
+          "1.0": 34
+        },
+        "exception:NonZeroAgentExitCodeError": {
+          "1.0": 1
+        },
+        "exception:RewardFileNotFoundError": {
+          "missing": 1
+        },
+        "exception:VerifierTimeoutError": {
+          "missing": 5
+        }
+      }
+    },
+    "stage2": {
+      "all": {
+        "candidates": 1176,
+        "counts": {
+          "146": {
+            "calibrated": {
+              "errors": 0,
+              "solved": 75,
+              "spent": 146
+            },
+            "discount": {
+              "errors": 0,
+              "solved": 67,
+              "spent": 146
+            },
+            "frontier": {
+              "errors": 1,
+              "solved": 71,
+              "spent": 146
+            },
+            "round-ranked": {
+              "errors": 1,
+              "solved": 71,
+              "spent": 146
+            },
+            "shared": {
+              "errors": 0,
+              "solved": 73,
+              "spent": 146
+            },
+            "static": {
+              "errors": 0,
+              "solved": 63,
+              "spent": 146
+            }
+          },
+          "147": {
+            "calibrated": {
+              "errors": 0,
+              "solved": 75,
+              "spent": 147
+            },
+            "discount": {
+              "errors": 0,
+              "solved": 68,
+              "spent": 147
+            },
+            "frontier": {
+              "errors": 1,
+              "solved": 71,
+              "spent": 147
+            },
+            "round-ranked": {
+              "errors": 1,
+              "solved": 71,
+              "spent": 147
+            },
+            "shared": {
+              "errors": 0,
+              "solved": 73,
+              "spent": 147
+            },
+            "static": {
+              "errors": 0,
+              "solved": 63,
+              "spent": 147
+            }
+          },
+          "294": {
+            "calibrated": {
+              "errors": 1,
+              "solved": 97,
+              "spent": 294
+            },
+            "discount": {
+              "errors": 0,
+              "solved": 91,
+              "spent": 294
+            },
+            "frontier": {
+              "errors": 1,
+              "solved": 99,
+              "spent": 294
+            },
+            "round-ranked": {
+              "errors": 1,
+              "solved": 97,
+              "spent": 294
+            },
+            "shared": {
+              "errors": 1,
+              "solved": 96,
+              "spent": 294
+            },
+            "static": {
+              "errors": 0,
+              "solved": 88,
+              "spent": 294
+            }
+          }
+        },
+        "problems": 147,
+        "unavailable_reward": 10
+      },
+      "charge_verifier": {
+        "candidates": 1107,
+        "counts": {
+          "146": {
+            "calibrated": {
+              "errors": 0,
+              "solved": 76,
+              "spent": 146
+            },
+            "discount": {
+              "errors": 0,
+              "solved": 68,
+              "spent": 146
+            },
+            "frontier": {
+              "errors": 1,
+              "solved": 71,
+              "spent": 146
+            },
+            "round-ranked": {
+              "errors": 1,
+              "solved": 71,
+              "spent": 146
+            },
+            "shared": {
+              "errors": 0,
+              "solved": 73,
+              "spent": 146
+            },
+            "static": {
+              "errors": 0,
+              "solved": 62,
+              "spent": 146
+            }
+          },
+          "292": {
+            "calibrated": {
+              "errors": 1,
+              "solved": 98,
+              "spent": 292
+            },
+            "discount": {
+              "errors": 0,
+              "solved": 93,
+              "spent": 292
+            },
+            "frontier": {
+              "errors": 1,
+              "solved": 100,
+              "spent": 292
+            },
+            "round-ranked": {
+              "errors": 1,
+              "solved": 98,
+              "spent": 292
+            },
+            "shared": {
+              "errors": 1,
+              "solved": 98,
+              "spent": 292
+            },
+            "static": {
+              "errors": 0,
+              "solved": 91,
+              "spent": 292
+            }
+          }
+        },
+        "problems": 146,
+        "unavailable_reward": 4
+      },
+      "completed": {
+        "candidates": 1103,
+        "counts": {
+          "146": {
+            "calibrated": {
+              "errors": 0,
+              "solved": 76,
+              "spent": 146
+            },
+            "discount": {
+              "errors": 0,
+              "solved": 68,
+              "spent": 146
+            },
+            "frontier": {
+              "errors": 0,
+              "solved": 71,
+              "spent": 146
+            },
+            "round-ranked": {
+              "errors": 0,
+              "solved": 71,
+              "spent": 146
+            },
+            "shared": {
+              "errors": 0,
+              "solved": 73,
+              "spent": 146
+            },
+            "static": {
+              "errors": 0,
+              "solved": 62,
+              "spent": 146
+            }
+          },
+          "292": {
+            "calibrated": {
+              "errors": 0,
+              "solved": 98,
+              "spent": 292
+            },
+            "discount": {
+              "errors": 0,
+              "solved": 93,
+              "spent": 292
+            },
+            "frontier": {
+              "errors": 0,
+              "solved": 100,
+              "spent": 292
+            },
+            "round-ranked": {
+              "errors": 0,
+              "solved": 98,
+              "spent": 292
+            },
+            "shared": {
+              "errors": 0,
+              "solved": 98,
+              "spent": 292
+            },
+            "static": {
+              "errors": 0,
+              "solved": 91,
+              "spent": 292
+            }
+          }
+        },
+        "problems": 146,
+        "unavailable_reward": 0
+      },
+      "issues_without_completed_record": 1,
+      "rows_by_status_and_reward": {
+        "completed": {
+          "0.0": 547,
+          "1.0": 556
+        },
+        "exception:AgentTimeoutError": {
+          "0.0": 45,
+          "1.0": 18,
+          "missing": 6
+        },
+        "exception:RewardFileNotFoundError": {
+          "missing": 3
+        },
+        "exception:VerifierTimeoutError": {
+          "missing": 1
+        }
+      }
+    }
+  },
+  "multiplier": 0.285133829389,
+  "resampled_candidates": {
+    "mean": {
+      "calibrated": 76.234375,
+      "discount": 71.421875,
+      "frontier": 72.039062,
+      "round-ranked": 72.039062,
+      "shared": 76.328125,
+      "static": 70.046875
+    },
+    "methods": [
+      "shared",
+      "round-ranked",
+      "frontier",
+      "static",
+      "discount",
+      "calibrated"
+    ],
+    "problems": 540,
+    "repeats": 128,
+    "shared_minus_other": {
+      "calibrated": {
+        "mean": 0.09375,
+        "negative": 46,
+        "positive": 55,
+        "zero": 27
+      },
+      "discount": {
+        "mean": 4.90625,
+        "negative": 11,
+        "positive": 113,
+        "zero": 4
+      },
+      "frontier": {
+        "mean": 4.289062,
+        "negative": 9,
+        "positive": 113,
+        "zero": 6
+      },
+      "round-ranked": {
+        "mean": 4.289062,
+        "negative": 9,
+        "positive": 113,
+        "zero": 6
+      },
+      "static": {
+        "mean": 6.28125,
+        "negative": 5,
+        "positive": 118,
+        "zero": 5
+      }
+    },
+    "values": [
+      [
+        80,
+        73,
+        73,
+        72,
+        71,
+        80
+      ],
+      [
+        73,
+        63,
+        63,
+        73,
+        73,
+        72
+      ],
+      [
+        78,
+        76,
+        76,
+        75,
+        76,
+        77
+      ],
+      [
+        80,
+        73,
+        73,
+        73,
+        72,
+        78
+      ],
+      [
+        72,
+        63,
+        63,
+        70,
+        72,
+        70
+      ],
+      [
+        79,
+        73,
+        73,
+        65,
+        67,
+        79
+      ],
+      [
+        75,
+        69,
+        69,
+        68,
+        69,
+        72
+      ],
+      [
+        79,
+        72,
+        72,
+        71,
+        76,
+        79
+      ],
+      [
+        74,
+        76,
+        76,
+        71,
+        73,
+        77
+      ],
+      [
+        80,
+        77,
+        77,
+        71,
+        70,
+        80
+      ],
+      [
+        79,
+        74,
+        74,
+        75,
+        75,
+        78
+      ],
+      [
+        81,
+        75,
+        75,
+        79,
+        79,
+        80
+      ],
+      [
+        77,
+        75,
+        75,
+        75,
+        75,
+        76
+      ],
+      [
+        74,
+        67,
+        67,
+        71,
+        72,
+        74
+      ],
+      [
+        82,
+        76,
+        76,
+        75,
+        77,
+        83
+      ],
+      [
+        74,
+        67,
+        67,
+        63,
+        65,
+        71
+      ],
+      [
+        78,
+        69,
+        69,
+        75,
+        76,
+        78
+      ],
+      [
+        79,
+        74,
+        74,
+        72,
+        76,
+        76
+      ],
+      [
+        84,
+        78,
+        78,
+        72,
+        74,
+        82
+      ],
+      [
+        70,
+        67,
+        67,
+        68,
+        70,
+        71
+      ],
+      [
+        78,
+        75,
+        75,
+        75,
+        76,
+        82
+      ],
+      [
+        81,
+        72,
+        72,
+        65,
+        66,
+        80
+      ],
+      [
+        76,
+        65,
+        65,
+        69,
+        70,
+        73
+      ],
+      [
+        75,
+        71,
+        71,
+        68,
+        68,
+        76
+      ],
+      [
+        79,
+        76,
+        76,
+        67,
+        71,
+        83
+      ],
+      [
+        71,
+        66,
+        66,
+        69,
+        72,
+        71
+      ],
+      [
+        80,
+        80,
+        80,
+        72,
+        73,
+        81
+      ],
+      [
+        79,
+        76,
+        76,
+        73,
+        76,
+        78
+      ],
+      [
+        77,
+        74,
+        74,
+        72,
+        73,
+        77
+      ],
+      [
+        76,
+        70,
+        70,
+        72,
+        75,
+        74
+      ],
+      [
+        81,
+        74,
+        74,
+        82,
+        84,
+        74
+      ],
+      [
+        80,
+        68,
+        68,
+        68,
+        74,
+        79
+      ],
+      [
+        75,
+        70,
+        70,
+        69,
+        70,
+        77
+      ],
+      [
+        80,
+        76,
+        76,
+        76,
+        75,
+        78
+      ],
+      [
+        69,
+        64,
+        64,
+        68,
+        68,
+        70
+      ],
+      [
+        89,
+        85,
+        85,
+        74,
+        80,
+        90
+      ],
+      [
+        77,
+        70,
+        70,
+        70,
+        69,
+        78
+      ],
+      [
+        70,
+        71,
+        71,
+        65,
+        66,
+        70
+      ],
+      [
+        76,
+        73,
+        73,
+        70,
+        69,
+        76
+      ],
+      [
+        71,
+        67,
+        67,
+        70,
+        76,
+        73
+      ],
+      [
+        76,
+        77,
+        77,
+        70,
+        72,
+        77
+      ],
+      [
+        79,
+        71,
+        71,
+        67,
+        71,
+        78
+      ],
+      [
+        75,
+        71,
+        71,
+        70,
+        70,
+        74
+      ],
+      [
+        70,
+        67,
+        67,
+        63,
+        65,
+        69
+      ],
+      [
+        64,
+        64,
+        64,
+        66,
+        67,
+        66
+      ],
+      [
+        80,
+        76,
+        76,
+        78,
+        79,
+        80
+      ],
+      [
+        82,
+        74,
+        74,
+        75,
+        78,
+        82
+      ],
+      [
+        80,
+        74,
+        74,
+        68,
+        71,
+        81
+      ],
+      [
+        74,
+        72,
+        72,
+        70,
+        69,
+        73
+      ],
+      [
+        82,
+        76,
+        76,
+        75,
+        73,
+        82
+      ],
+      [
+        77,
+        74,
+        74,
+        68,
+        69,
+        76
+      ],
+      [
+        72,
+        70,
+        70,
+        72,
+        74,
+        72
+      ],
+      [
+        80,
+        73,
+        73,
+        73,
+        74,
+        81
+      ],
+      [
+        74,
+        68,
+        68,
+        67,
+        69,
+        74
+      ],
+      [
+        68,
+        69,
+        69,
+        68,
+        69,
+        70
+      ],
+      [
+        78,
+        70,
+        70,
+        76,
+        75,
+        76
+      ],
+      [
+        81,
+        78,
+        78,
+        74,
+        74,
+        81
+      ],
+      [
+        75,
+        74,
+        74,
+        74,
+        73,
+        79
+      ],
+      [
+        77,
+        72,
+        72,
+        74,
+        76,
+        78
+      ],
+      [
+        82,
+        75,
+        75,
+        70,
+        70,
+        80
+      ],
+      [
+        76,
+        72,
+        72,
+        65,
+        67,
+        77
+      ],
+      [
+        80,
+        78,
+        78,
+        71,
+        73,
+        80
+      ],
+      [
+        78,
+        75,
+        75,
+        66,
+        69,
+        80
+      ],
+      [
+        69,
+        72,
+        72,
+        59,
+        62,
+        70
+      ],
+      [
+        63,
+        61,
+        61,
+        68,
+        66,
+        64
+      ],
+      [
+        78,
+        73,
+        73,
+        69,
+        71,
+        78
+      ],
+      [
+        75,
+        71,
+        71,
+        68,
+        68,
+        76
+      ],
+      [
+        82,
+        73,
+        73,
+        79,
+        80,
+        80
+      ],
+      [
+        70,
+        64,
+        64,
+        65,
+        67,
+        67
+      ],
+      [
+        74,
+        70,
+        70,
+        72,
+        71,
+        72
+      ],
+      [
+        74,
+        74,
+        74,
+        69,
+        69,
+        77
+      ],
+      [
+        78,
+        72,
+        72,
+        64,
+        69,
+        77
+      ],
+      [
+        80,
+        78,
+        78,
+        75,
+        75,
+        78
+      ],
+      [
+        76,
+        77,
+        77,
+        64,
+        69,
+        79
+      ],
+      [
+        77,
+        78,
+        78,
+        71,
+        72,
+        78
+      ],
+      [
+        72,
+        63,
+        63,
+        68,
+        71,
+        76
+      ],
+      [
+        83,
+        76,
+        76,
+        70,
+        73,
+        81
+      ],
+      [
+        79,
+        74,
+        74,
+        71,
+        73,
+        78
+      ],
+      [
+        75,
+        72,
+        72,
+        73,
+        71,
+        76
+      ],
+      [
+        75,
+        76,
+        76,
+        69,
+        70,
+        76
+      ],
+      [
+        71,
+        66,
+        66,
+        67,
+        67,
+        70
+      ],
+      [
+        70,
+        70,
+        70,
+        70,
+        71,
+        70
+      ],
+      [
+        77,
+        71,
+        71,
+        71,
+        73,
+        76
+      ],
+      [
+        80,
+        72,
+        72,
+        72,
+        72,
+        77
+      ],
+      [
+        73,
+        68,
+        68,
+        68,
+        69,
+        74
+      ],
+      [
+        73,
+        68,
+        68,
+        67,
+        67,
+        70
+      ],
+      [
+        79,
+        78,
+        78,
+        74,
+        76,
+        78
+      ],
+      [
+        76,
+        72,
+        72,
+        70,
+        74,
+        73
+      ],
+      [
+        75,
+        72,
+        72,
+        71,
+        70,
+        75
+      ],
+      [
+        81,
+        81,
+        81,
+        70,
+        71,
+        83
+      ],
+      [
+        74,
+        73,
+        73,
+        68,
+        69,
+        73
+      ],
+      [
+        87,
+        85,
+        85,
+        79,
+        80,
+        86
+      ],
+      [
+        70,
+        67,
+        67,
+        69,
+        69,
+        70
+      ],
+      [
+        74,
+        67,
+        67,
+        67,
+        69,
+        72
+      ],
+      [
+        73,
+        69,
+        69,
+        68,
+        70,
+        73
+      ],
+      [
+        74,
+        72,
+        72,
+        75,
+        79,
+        77
+      ],
+      [
+        88,
+        80,
+        80,
+        78,
+        78,
+        90
+      ],
+      [
+        78,
+        75,
+        75,
+        66,
+        70,
+        81
+      ],
+      [
+        80,
+        75,
+        75,
+        69,
+        71,
+        80
+      ],
+      [
+        76,
+        67,
+        67,
+        69,
+        69,
+        75
+      ],
+      [
+        76,
+        69,
+        69,
+        71,
+        72,
+        75
+      ],
+      [
+        77,
+        74,
+        74,
+        70,
+        72,
+        79
+      ],
+      [
+        80,
+        75,
+        75,
+        66,
+        67,
+        78
+      ],
+      [
+        74,
+        66,
+        66,
+        69,
+        69,
+        72
+      ],
+      [
+        76,
+        75,
+        75,
+        69,
+        69,
+        78
+      ],
+      [
+        77,
+        72,
+        72,
+        67,
+        68,
+        79
+      ],
+      [
+        77,
+        69,
+        69,
+        70,
+        69,
+        75
+      ],
+      [
+        84,
+        74,
+        74,
+        75,
+        75,
+        83
+      ],
+      [
+        72,
+        69,
+        69,
+        62,
+        64,
+        74
+      ],
+      [
+        79,
+        71,
+        71,
+        70,
+        75,
+        78
+      ],
+      [
+        76,
+        69,
+        69,
+        72,
+        73,
+        76
+      ],
+      [
+        80,
+        73,
+        73,
+        80,
+        81,
+        83
+      ],
+      [
+        69,
+        67,
+        67,
+        67,
+        69,
+        71
+      ],
+      [
+        77,
+        77,
+        77,
+        65,
+        69,
+        77
+      ],
+      [
+        79,
+        73,
+        73,
+        68,
+        71,
+        79
+      ],
+      [
+        73,
+        70,
+        70,
+        69,
+        70,
+        71
+      ],
+      [
+        82,
+        79,
+        79,
+        71,
+        72,
+        82
+      ],
+      [
+        79,
+        77,
+        77,
+        61,
+        63,
+        78
+      ],
+      [
+        73,
+        67,
+        67,
+        65,
+        64,
+        74
+      ],
+      [
+        69,
+        66,
+        66,
+        67,
+        66,
+        66
+      ],
+      [
+        77,
+        75,
+        75,
+        68,
+        71,
+        76
+      ],
+      [
+        73,
+        69,
+        69,
+        66,
+        65,
+        72
+      ],
+      [
+        67,
+        64,
+        64,
+        65,
+        65,
+        68
+      ],
+      [
+        73,
+        69,
+        69,
+        64,
+        65,
+        74
+      ],
+      [
+        70,
+        69,
+        69,
+        65,
+        69,
+        72
+      ],
+      [
+        81,
+        77,
+        77,
+        83,
+        84,
+        80
+      ],
+      [
+        68,
+        71,
+        71,
+        61,
+        65,
+        69
+      ],
+      [
+        75,
+        73,
+        73,
+        70,
+        73,
+        74
+      ]
+    ]
+  },
+  "tables": {
+    "eight": {
+      "calibrated": {
+        "counts": {
+          "0.5": {
+            "budget": 189,
+            "extra_checks": 0,
+            "first_pass": 47,
+            "later_pass": 0,
+            "solved": 47,
+            "spent": 189,
+            "untouched": 189
+          },
+          "1": {
+            "budget": 378,
+            "extra_checks": 50,
+            "first_pass": 63,
+            "later_pass": 5,
+            "solved": 68,
+            "spent": 378,
+            "untouched": 50
+          },
+          "1.5": {
+            "budget": 567,
+            "extra_checks": 197,
+            "first_pass": 67,
+            "later_pass": 14,
+            "solved": 81,
+            "spent": 567,
+            "untouched": 8
+          },
+          "2": {
+            "budget": 756,
+            "extra_checks": 381,
+            "first_pass": 68,
+            "later_pass": 23,
+            "solved": 91,
+            "spent": 756,
+            "untouched": 3
+          }
+        },
+        "max": 69,
+        "mean": 68.15625,
+        "min": 68,
+        "orders": [
+          68,
+          68,
+          68,
+          68,
+          68,
+          68,
+          68,
+          68,
+          68,
+          68,
+          68,
+          68,
+          68,
+          68,
+          68,
+          69,
+          69,
+          68,
+          68,
+          68,
+          68,
+          68,
+          68,
+          68,
+          69,
+          68,
+          68,
+          68,
+          68,
+          69,
+          69,
+          68
+        ]
+      },
+      "first": {
+        "n": 378,
+        "observed": 0.1798942,
+        "predicted": 0.1893967
+      },
+      "random_once": {
+        "at_least": 68,
+        "expected": 63.75,
+        "probability": 0.208991,
+        "sd": 4.640178
+      },
+      "second": {
+        "brier_calibrated": 0.0574588,
+        "brier_shared": 0.0570609,
+        "brier_static": 0.07341,
+        "n": 310,
+        "observed": 0.0612903
+      }
+    },
+    "holdout": {
+      "calibrated": {
+        "counts": {
+          "0.5": {
+            "budget": 270,
+            "extra_checks": 0,
+            "first_pass": 46,
+            "later_pass": 0,
+            "solved": 46,
+            "spent": 270,
+            "untouched": 270
+          },
+          "1": {
+            "budget": 540,
+            "extra_checks": 86,
+            "first_pass": 59,
+            "later_pass": 8,
+            "solved": 67,
+            "spent": 540,
+            "untouched": 86
+          },
+          "1.5": {
+            "budget": 810,
+            "extra_checks": 296,
+            "first_pass": 63,
+            "later_pass": 25,
+            "solved": 88,
+            "spent": 810,
+            "untouched": 26
+          },
+          "2": {
+            "budget": 1080,
+            "extra_checks": 556,
+            "first_pass": 63,
+            "later_pass": 37,
+            "solved": 100,
+            "spent": 1080,
+            "untouched": 16
+          }
+        },
+        "max": 67,
+        "mean": 67,
+        "min": 67,
+        "orders": [
+          67,
+          67,
+          67,
+          67,
+          67,
+          67,
+          67,
+          67,
+          67,
+          67,
+          67,
+          67,
+          67,
+          67,
+          67,
+          67,
+          67,
+          67,
+          67,
+          67,
+          67,
+          67,
+          67,
+          67,
+          67,
+          67,
+          67,
+          67,
+          67,
+          67,
+          67,
+          67
+        ]
+      },
+      "first": {
+        "n": 540,
+        "observed": 0.1166667,
+        "predicted": 0.1637879
+      },
+      "random_once": {
+        "at_least": 66,
+        "expected": 64.333333,
+        "probability": 0.388516,
+        "sd": 4.136558
+      },
+      "second": {
+        "brier_calibrated": 0.0628219,
+        "brier_shared": 0.0622772,
+        "brier_static": 0.071926,
+        "n": 477,
+        "observed": 0.067086
+      }
+    },
+    "only70": {
+      "calibrated": {
+        "counts": {
+          "0.5": {
+            "budget": 270,
+            "extra_checks": 0,
+            "first_pass": 49,
+            "later_pass": 0,
+            "solved": 49,
+            "spent": 270,
+            "untouched": 270
+          },
+          "1": {
+            "budget": 540,
+            "extra_checks": 90,
+            "first_pass": 62,
+            "later_pass": 8,
+            "solved": 70,
+            "spent": 540,
+            "untouched": 90
+          },
+          "1.5": {
+            "budget": 810,
+            "extra_checks": 297,
+            "first_pass": 66,
+            "later_pass": 25,
+            "solved": 91,
+            "spent": 810,
+            "untouched": 27
+          },
+          "2": {
+            "budget": 1080,
+            "extra_checks": 557,
+            "first_pass": 66,
+            "later_pass": 36,
+            "solved": 102,
+            "spent": 1080,
+            "untouched": 17
+          }
+        },
+        "max": 70,
+        "mean": 70,
+        "min": 70,
+        "orders": [
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70
+        ]
+      },
+      "first": {
+        "n": 540,
+        "observed": 0.1222222,
+        "predicted": 0.1636746
+      },
+      "random_once": {
+        "at_least": 69,
+        "expected": 65.666667,
+        "probability": 0.24513,
+        "sd": 4.109609
+      },
+      "second": {
+        "brier_calibrated": 0.0570019,
+        "brier_shared": 0.056631,
+        "brier_static": 0.0662483,
+        "n": 474,
+        "observed": 0.0611814
+      }
+    },
+    "stage1": {
+      "calibrated": {
+        "counts": {
+          "0.5": {
+            "budget": 249,
+            "extra_checks": 0,
+            "first_pass": 173,
+            "later_pass": 0,
+            "solved": 173,
+            "spent": 249,
+            "untouched": 249
+          },
+          "1": {
+            "budget": 498,
+            "extra_checks": 65,
+            "first_pass": 260,
+            "later_pass": 18,
+            "solved": 278,
+            "spent": 498,
+            "untouched": 65
+          },
+          "1.5": {
+            "budget": 747,
+            "extra_checks": 251,
+            "first_pass": 287,
+            "later_pass": 62,
+            "solved": 349,
+            "spent": 747,
+            "untouched": 2
+          },
+          "2": {
+            "budget": 996,
+            "extra_checks": 347,
+            "first_pass": 287,
+            "later_pass": 68,
+            "solved": 355,
+            "spent": 845,
+            "untouched": 0
+          }
+        },
+        "max": 279,
+        "mean": 278.5,
+        "min": 278,
+        "orders": [
+          278,
+          278,
+          278,
+          278,
+          278,
+          279,
+          278,
+          279,
+          279,
+          279,
+          279,
+          278,
+          278,
+          279,
+          278,
+          279,
+          278,
+          279,
+          278,
+          278,
+          279,
+          279,
+          278,
+          279,
+          279,
+          279,
+          278,
+          278,
+          279,
+          279,
+          279,
+          278
+        ]
+      },
+      "first": {
+        "n": 498,
+        "observed": 0.5763052,
+        "predicted": 0.0859897
+      },
+      "random_once": {
+        "at_least": 274,
+        "expected": 289.666667,
+        "probability": 0.998041,
+        "sd": 5.597619
+      },
+      "second": {
+        "brier_calibrated": 0.2428832,
+        "brier_shared": 0.2363752,
+        "brier_static": 0.2283199,
+        "n": 208,
+        "observed": 0.25
+      }
+    },
+    "stage2": {
+      "calibrated": {
+        "counts": {
+          "0.5": {
+            "budget": 73,
+            "extra_checks": 1,
+            "first_pass": 46,
+            "later_pass": 0,
+            "solved": 46,
+            "spent": 73,
+            "untouched": 74
+          },
+          "1": {
+            "budget": 146,
+            "extra_checks": 19,
+            "first_pass": 68,
+            "later_pass": 8,
+            "solved": 76,
+            "spent": 146,
+            "untouched": 19
+          },
+          "1.5": {
+            "budget": 219,
+            "extra_checks": 74,
+            "first_pass": 71,
+            "later_pass": 19,
+            "solved": 90,
+            "spent": 219,
+            "untouched": 1
+          },
+          "2": {
+            "budget": 292,
+            "extra_checks": 146,
+            "first_pass": 71,
+            "later_pass": 27,
+            "solved": 98,
+            "spent": 292,
+            "untouched": 0
+          }
+        },
+        "max": 76,
+        "mean": 76,
+        "min": 76,
+        "orders": [
+          76,
+          76,
+          76,
+          76,
+          76,
+          76,
+          76,
+          76,
+          76,
+          76,
+          76,
+          76,
+          76,
+          76,
+          76,
+          76,
+          76,
+          76,
+          76,
+          76,
+          76,
+          76,
+          76,
+          76,
+          76,
+          76,
+          76,
+          76,
+          76,
+          76,
+          76,
+          76
+        ]
+      },
+      "first": {
+        "n": 146,
+        "observed": 0.4863014,
+        "predicted": 0.0669773
+      },
+      "random_once": {
+        "at_least": 73,
+        "expected": 73.114286,
+        "probability": 0.567476,
+        "sd": 3.709569
+      },
+      "second": {
+        "brier_calibrated": 0.2578076,
+        "brier_shared": 0.2506718,
+        "brier_static": 0.2384125,
+        "n": 75,
+        "observed": 0.2666667
+      }
+    }
+  }
+}

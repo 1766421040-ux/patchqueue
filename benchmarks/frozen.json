@@ -1,0 +1,19 @@
+{
+  "local_record_utc": "2026-12-30T14:08:41+00:00",
+  "sha256": {
+    "benchmarks/data.py": "791849a913faa5e8547bc2d7965bb143424e52bc4607845918e9b1c3a16545c5",
+    "benchmarks/evaluate.py": "80da9b175dd571cbda6e3a732ee8920fb66658dd73307f069b8433223195f9ef",
+    "benchmarks/replay.py": "864228e12583593ee9d7f2a73535d7f7ea8ea388d6b1a62236dda702c2d1aa73",
+    "benchmarks/train.py": "f97ea87a0c9291cedc0d9299d255eecf674664189ab7c4144e8d4763eea5ec0c",
+    "data/features.csv.gz": "98b92138f523d074f06994e8653fe47f8f2d4a3ca87690871ae7f293540fc6a4",
+    "data/stage1.csv": "35f344adece93441ef57671b8c98058cf8f870044a4f5378e530d91c42b761ab",
+    "data/stage2.csv": "13d345cf620d47cf0d444c31c42dc56c172b28650304055b2483b678de0642ad",
+    "docs/protocol.md": "6e67e42446a57164f2a08bebc8fd3c6146d8b487b8f3e855df834f58255c69f3",
+    "docs/protocol.sha256": "4f9444889f2f8c02ccac43a43102b29409fb5c09e2f10780c26abf8d313c0eee",
+    "patchqueue/policy.py": "f7a6b4f19d30661fdf6f7a63b90b01642234d445c52bdc22ec47793cf91220ca",
+    "patchqueue/ranker.py": "4a23c546446180d93787ab3a44d10d671a617f0de4914e5b20cd6df87d5e2b46",
+    "patchqueue/schema.py": "dee775dfb5a0b4fad921580216a64389ab000076ddc6542162817ec8e305ae47",
+    "patchqueue/weights.json": "cc0cba529bab22ad446ba4d737b9f56c7861e54b9a0d8d6b8ed0657a8ac1ccce",
+    "reports/calibration.json": "105165fe2d079694aeb88953b1b44fcabe0e29ae42ff0d4ec770e102364f0865"
+  }
+}
